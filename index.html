@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ASCEND SOUL j.d.o.o.</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:
+    radial-gradient(circle at top left, rgba(210,151,86,0.12), transparent 30%),
+    radial-gradient(circle at bottom right, rgba(120,73,28,0.12), transparent 30%),
+    #f7f1ea;
+    color:#2b221b;
+    overflow-x:hidden;
+}
+
+body::before{
+    content:"";
+    position:fixed;
+    width:500px;
+    height:500px;
+    background:rgba(217,153,74,0.08);
+    filter:blur(120px);
+    top:-120px;
+    right:-120px;
+    z-index:-1;
+}
+
+body::after{
+    content:"";
+    position:fixed;
+    width:450px;
+    height:450px;
+    background:rgba(126,73,26,0.08);
+    filter:blur(120px);
+    bottom:-100px;
+    left:-100px;
+    z-index:-1;
+}
+
+img{
+    max-width:100%;
+    display:block;
+    border-radius:24px;
+}
+
+a{
+    text-decoration:none;
+}
+
+section{
+    padding:110px 8%;
+    position:relative;
+}
+
+.container{
+    max-width:1320px;
+    margin:auto;
+}
+
+h1,h2,h3{
+    line-height:1.2;
+}
+
+h2{
+    font-size:46px;
+    margin-bottom:28px;
+    color:#7b4a1c;
+    font-weight:700;
+}
+
+p{
+    color:#5a4b40;
+    font-size:17px;
+    line-height:1.8;
+}
+
+.separator{
+    width:150px;
+    height:6px;
+    background:linear-gradient(to right,#7c4a1d,#d9994a,#7c4a1d);
+    border-radius:50px;
+    margin-bottom:40px;
+    box-shadow:0 6px 18px rgba(170,112,48,0.25);
+}
+
+header{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    z-index:999;
+    background:rgba(28,19,11,0.82);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid rgba(255,255,255,0.08);
+    box-shadow:0 10px 25px rgba(0,0,0,0.15);
+}
+
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 8%;
+}
+
+.logo{
+    color:white;
+    font-size:30px;
+    font-weight:700;
+    letter-spacing:1px;
+}
+
+.logo span{
+    color:#dca15c;
+}
+
+nav{
+    display:flex;
+    gap:26px;
+    flex-wrap:wrap;
+}
+
+nav a{
+    color:white;
+    transition:0.3s;
+    font-size:15px;
+    position:relative;
+}
+
+nav a::after{
+    content:"";
+    position:absolute;
+    width:0;
+    height:2px;
+    left:0;
+    bottom:-6px;
+    background:#dca15c;
+    transition:0.3s;
+}
+
+nav a:hover::after{
+    width:100%;
+}
+
+nav a:hover{
+    color:#dca15c;
+}
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    background:
+    linear-gradient(rgba(24,15,8,0.82),rgba(24,15,8,0.82)),
+    url('https://images.pexels.com/photos/20639510/pexels-photo-20639510.jpeg');
+    background-size:cover;
+    background-position:center;
+    color:white;
+}
+
+.hero-content{
+    max-width:820px;
+}
+
+.hero h1{
+    font-size:58px;
+    margin-bottom:28px;
+    font-weight:700;
+    text-shadow:0 5px 25px rgba(0,0,0,0.35);
+}
+
+.hero p{
+    color:#f2e6d7;
+    font-size:20px;
+    margin-bottom:40px;
+}
+
+.btn{
+    display:inline-block;
+    padding:18px 38px;
+    border-radius:50px;
+    background:linear-gradient(135deg,#8f5a28,#d69a4f);
+    color:white;
+    font-weight:600;
+    transition:0.35s;
+    box-shadow:
+    0 15px 35px rgba(114,65,18,0.35),
+    inset 0 1px 1px rgba(255,255,255,0.25);
+}
+
+.btn:hover{
+    transform:translateY(-5px);
+}
+
+.bg-light{
+    background:
+    linear-gradient(to bottom,#f0e4d5,#eadac7);
+}
+
+.bg-dark{
+    background:
+    linear-gradient(135deg,#3a2513,#5e391c);
+}
+
+.bg-dark h2{
+    color:#ffd4a0;
+}
+
+.bg-dark h3{
+    color:#7b4a1c;
+}
+
+.bg-dark p{
+    color:#3f3228;
+}
+
+.cards{
+    display:grid;
+    gap:28px;
+    margin-top:45px;
+}
+
+.services-grid{
+    grid-template-columns:repeat(5,1fr);
+}
+
+.advantages-grid{
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+}
+
+.card{
+    background:rgba(255,255,255,0.82);
+    backdrop-filter:blur(10px);
+    padding:38px 30px;
+    border-radius:28px;
+    box-shadow:
+    0 12px 40px rgba(58,33,10,0.10),
+    inset 0 1px 1px rgba(255,255,255,0.5);
+    border:1px solid rgba(255,255,255,0.5);
+    transition:0.35s;
+    position:relative;
+    overflow:hidden;
+}
+
+.card::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:6px;
+    background:linear-gradient(to right,#8f5a28,#d9994a);
+}
+
+.card:hover{
+    transform:translateY(-10px);
+}
+
+.card h3{
+    color:#7b4a1c;
+    margin-bottom:18px;
+    font-size:22px;
+}
+
+.steps{
+    display:flex;
+    flex-direction:column;
+    gap:30px;
+    margin-top:50px;
+}
+
+.step{
+    display:flex;
+    gap:26px;
+    align-items:flex-start;
+    background:rgba(255,255,255,0.85);
+    backdrop-filter:blur(8px);
+    border-radius:28px;
+    padding:36px;
+    box-shadow:
+    0 12px 35px rgba(0,0,0,0.06);
+}
+
+.icon{
+    min-width:78px;
+    height:78px;
+    border-radius:22px;
+    background:linear-gradient(135deg,#8f5a28,#d9994a);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:34px;
+    color:white;
+}
+
+.grid-2{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:55px;
+    align-items:center;
+}
+
+.grid-2 img{
+    box-shadow:
+    0 20px 45px rgba(0,0,0,0.12),
+    0 0 0 8px rgba(255,255,255,0.45);
+}
+
+.cta-box{
+    background:
+    linear-gradient(135deg,#8f5a28,#d9994a);
+    border-radius:36px;
+    padding:85px 60px;
+    text-align:center;
+    color:white;
+    box-shadow:
+    0 30px 60px rgba(89,51,15,0.30);
+}
+
+.cta-box h2{
+    color:white;
+}
+
+.cta-box p{
+    color:white;
+    margin-bottom:32px;
+}
+
+.cta-box .btn{
+    background:white;
+    color:#7b4a1c;
+}
+
+.faq-item{
+    background:rgba(255,255,255,0.82);
+    padding:32px;
+    border-radius:24px;
+    margin-bottom:24px;
+    box-shadow:
+    0 12px 35px rgba(0,0,0,0.06);
+}
+
+.faq-item h3{
+    color:#7b4a1c;
+    margin-bottom:12px;
+}
+
+.contact-wrapper{
+    max-width:820px;
+    margin:auto;
+    display:flex;
+    flex-direction:column;
+    gap:35px;
+    margin-top:50px;
+}
+
+.contact-box{
+    background:rgba(255,255,255,0.84);
+    border-radius:30px;
+    padding:50px;
+    box-shadow:
+    0 18px 40px rgba(0,0,0,0.08);
+}
+
+.contact-box h3{
+    color:#7b4a1c;
+    margin-bottom:20px;
+}
+
+.contact-info p{
+    margin-bottom:18px;
+}
+
+form{
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+    max-width:650px;
+    margin:auto;
+}
+
+input,
+textarea{
+    width:100%;
+    padding:18px;
+    border-radius:16px;
+    border:1px solid #d8c7b4;
+    font-size:15px;
+    font-family:inherit;
+    background:#fffdfb;
+}
+
+textarea{
+    min-height:160px;
+    resize:vertical;
+}
+
+.error{
+    color:#c00000;
+    font-size:14px;
+    display:none;
+}
+
+.success-message{
+    display:none;
+    color:green;
+    font-weight:600;
+}
+
+footer{
+    background:#24170d;
+    text-align:center;
+    padding:38px 20px;
+}
+
+footer p{
+    color:#e6d6c8;
+}
+
+@media(max-width:1200px){
+
+    .services-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+@media(max-width:768px){
+
+    .hero h1{
+        font-size:42px;
+    }
+
+    h2{
+        font-size:36px;
+    }
+
+    .navbar{
+        flex-direction:column;
+        gap:18px;
+    }
+
+    nav{
+        justify-content:center;
+    }
+
+    .services-grid{
+        grid-template-columns:1fr;
+    }
+
+    section{
+        padding:85px 7%;
+    }
+
+    .step{
+        flex-direction:column;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="navbar">
+
+<div class="logo">
+ASCEND <span>SOUL</span>
+</div>
+
+<nav>
+<a href="#services">Usluge</a>
+<a href="#advantages">Prednosti</a>
+<a href="#process">Proces</a>
+<a href="#about">O nama</a>
+<a href="#mission">Misija</a>
+<a href="#values">Vrijednosti</a>
+<a href="#faq">FAQ</a>
+<a href="#contact">Kontakt</a>
+</nav>
+
+</div>
+
+</header>
+
+<section class="hero">
+
+<div class="container hero-content">
+
+<div class="separator"></div>
+
+<h1>Strateška poslovna i IT rješenja<br>za suvremeni razvoj tvrtki</h1>
+
+<p>
+ASCEND SOUL j.d.o.o. pruža profesionalne usluge poslovnog,
+tehničkog i marketinškog savjetovanja za organizacije koje žele
+učinkovitije poslovanje, digitalni razvoj i dugoročnu stabilnost.
+</p>
+
+<a href="#contact" class="btn">Zatražite konzultacije</a>
+
+</div>
+
+</section>
+
+<section id="services">
+
+<div class="container">
+
+<div class="separator"></div>
+
+<h2>Naše usluge</h2>
+
+<p>
+Pružamo suvremena poslovna i tehnička rješenja prilagođena potrebama modernih organizacija.
+</p>
+
+<div class="cards services-grid">
+
+<div class="card">
+<h3>Poslovno savjetovanje</h3>
+<p>
+Pomažemo u razvoju strategije, optimizaciji procesa i unapređenju poslovne učinkovitosti.
+</p>
+</div>
+
+<div class="card">
+<h3>Tehničko savjetovanje</h3>
+<p>
+Analiziramo tehničke sustave i predlažemo moderna i pouzdana rješenja.
+</p>
+</div>
+
+<div class="card">
+<h3>IT podrška</h3>
+<p>
+Osiguravamo stabilan rad informacijskih sustava i kontinuiranu tehničku podršku.
+</p>
+</div>
+
+<div class="card">
+<h3>Marketinško savjetovanje</h3>
+<p>
+Kreiramo strategije za povećanje vidljivosti brenda i tržišne konkurentnosti.
+</p>
+</div>
+
+<div class="card">
+<h3>Digitalna transformacija</h3>
+<p>
+Pomažemo tvrtkama u prilagodbi suvremenim digitalnim procesima i tehnologijama.
+</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="advantages" class="bg-light">
+
+<div class="container">
+
+<div class="separator"></div>
+
+<h2>Zašto odabrati nas</h2>
+
+<div class="cards advantages-grid">
+
+<div class="card">
+<h3>Profesionalan pristup</h3>
+<p>
+Svaki projekt vodimo odgovorno, stručno i transparentno.
+</p>
+</div>
+
+<div class="card">
+<h3>Individualna rješenja</h3>
+<p>
+Prilagođavamo strategiju stvarnim potrebama svakog klijenta.
+</p>
+</div>
+
+<div class="card">
+<h3>Fokus na rezultate</h3>
+<p>
+Naša rješenja usmjerena su na rast, učinkovitost i stabilnost poslovanja.
+</p>
+</div>
+
+<div class="card">
+<h3>Dugoročna suradnja</h3>
+<p>
+Gradimo kvalitetne odnose i pružamo kontinuiranu podršku klijentima.
+</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="process">
+
+<div class="container">
+
+<div class="separator"></div>
+
+<h2>Kako radimo</h2>
+
+<div class="steps">
+
+<div class="step">
+<div class="icon">🔍</div>
+
+<div>
+<h3>Analiza poslovanja</h3>
+<p>
+Detaljno proučavamo potrebe, izazove i potencijal razvoja organizacije.
+</p>
+</div>
+</div>
+
+<div class="step">
+<div class="icon">📊</div>
+
+<div>
+<h3>Planiranje strategije</h3>
+<p>
+Izrađujemo učinkovite poslovne i tehničke strategije prilagođene ciljevima klijenta.
+</p>
+</div>
+</div>
+
+<div class="step">
+<div class="icon">⚙️</div>
+
+<div>
+<h3>Implementacija rješenja</h3>
+<p>
+Pomažemo pri uvođenju novih procesa, sustava i organizacijskih poboljšanja.
+</p>
+</div>
+</div>
+
+<div class="step">
+<div class="icon">📈</div>
+
+<div>
+<h3>Praćenje rezultata</h3>
+<p>
+Kontinuirano pratimo napredak i predlažemo dodatna poboljšanja.
+</p>
+</div>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="about" class="bg-light">
+
+<div class="container">
+
+<div class="grid-2">
+
+<div>
+<img src="https://images.pexels.com/photos/36847580/pexels-photo-36847580.jpeg" alt="Business consulting">
+</div>
+
+<div>
+
+<div class="separator"></div>
+
+<h2>O našoj tvrtki</h2>
+
+<p>
+ASCEND SOUL j.d.o.o. specijaliziran je za profesionalne usluge poslovnog,
+tehničkog i IT savjetovanja za suvremene organizacije.
+</p>
+
+<br>
+
+<p>
+Naš cilj je pomoći tvrtkama u povećanju učinkovitosti,
+modernizaciji poslovnih procesa i razvoju stabilnih strategija rasta.
+</p>
+
+<br>
+
+<p>
+Kombiniramo stručnost, analitički pristup i suvremena tehnološka rješenja
+kako bismo klijentima pružili dugoročnu vrijednost.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="mission" class="bg-dark">
+
+<div class="container">
+
+<div class="separator"></div>
+
+<h2>Naša misija i vizija</h2>
+
+<div class="cards advantages-grid">
+
+<div class="card">
+<h3>Naša misija</h3>
+<p>
+Pružiti kvalitetna poslovna i tehnološka rješenja koja omogućuju održiv razvoj i sigurnije poslovanje.
+</p>
+</div>
+
+<div class="card">
+<h3>Naša vizija</h3>
+<p>
+Postati pouzdan partner tvrtkama koje žele modernizirati i unaprijediti svoje poslovanje.
+</p>
+</div>
+
+<div class="card">
+<h3>Naši prioriteti</h3>
+<p>
+Naši prioriteti su kvaliteta usluge, profesionalnost,
+transparentnost i dugoročna suradnja s klijentima.
+</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="values">
+
+<div class="container">
+
+<div class="grid-2">
+
+<div>
+
+<div class="separator"></div>
+
+<h2>Naše vrijednosti</h2>
+
+<p>
+Vrijednosti koje njegujemo predstavljaju temelj svakog projekta i odnosa s klijentima.
+</p>
+
+<br><br>
+
+<div class="steps">
+
+<div class="step">
+<div class="icon">🤝</div>
+
+<div>
+<h3>Povjerenje</h3>
+<p>
+Gradimo dugoročne odnose kroz otvorenu i profesionalnu komunikaciju.
+</p>
+</div>
+</div>
+
+<div class="step">
+<div class="icon">💡</div>
+
+<div>
+<h3>Inovativnost</h3>
+<p>
+Koristimo suvremene metode i tehnologije za kvalitetnije rezultate.
+</p>
+</div>
+</div>
+
+<div class="step">
+<div class="icon">🏆</div>
+
+<div>
+<h3>Izvrsnost</h3>
+<p>
+Težimo visokim standardima kvalitete u svakom segmentu poslovanja.
+</p>
+</div>
+</div>
+
+</div>
+
+</div>
+
+<div>
+<img src="https://images.pexels.com/photos/5673488/pexels-photo-5673488.jpeg" alt="Business team">
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="container">
+
+<div class="cta-box">
+
+<h2>Unaprijedite svoje poslovanje uz stručnu podršku</h2>
+
+<p>
+Kontaktirajte nas i saznajte kako možemo pomoći vašoj organizaciji
+u poslovnom razvoju i digitalnoj transformaciji.
+</p>
+
+<a href="#contact" class="btn">Kontaktirajte nas</a>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="faq" class="bg-light">
+
+<div class="container">
+
+<div class="separator"></div>
+
+<h2>Često postavljena pitanja</h2>
+
+<div class="faq-item">
+<h3>Koje vrste usluga pružate?</h3>
+<p>
+Pružamo poslovno, tehničko, IT i marketinško savjetovanje
+za suvremene organizacije.
+</p>
+</div>
+
+<div class="faq-item">
+<h3>Nudite li dugoročnu suradnju?</h3>
+<p>
+Da, usmjereni smo na kontinuiranu podršku i razvoj partnerskih odnosa.
+</p>
+</div>
+
+<div class="faq-item">
+<h3>Možete li pomoći pri digitalnoj transformaciji?</h3>
+<p>
+Naravno. Pomažemo pri modernizaciji procesa i implementaciji učinkovitih rješenja.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="contact">
+
+<div class="container">
+
+<div class="separator"></div>
+
+<h2 style="text-align:center;">Kontaktirajte nas</h2>
+
+<div class="contact-wrapper">
+
+<div class="contact-box">
+
+<h3>Podaci o tvrtki</h3>
+
+<div class="contact-info">
+
+<p>
+<strong>Adresa:</strong><br>
+Naselje "Andrija Hebrang" 6/8 35000,<br>
+Slavonski Brod, Brodsko-posavska županija
+</p>
+
+<p>
+<strong>E-mail:</strong><br>
+service@ascendsoul.org
+</p>
+
+</div>
+
+</div>
+
+<div class="contact-box">
+
+<h3 style="text-align:center;">Pošaljite nam upit</h3>
+
+<form id="contactForm">
+
+<div>
+<input type="text" id="name" placeholder="Ime i prezime">
+<div class="error" id="nameError">
+Molimo unesite ime i prezime.
+</div>
+</div>
+
+<div>
+<input type="email" id="email" placeholder="E-mail adresa">
+<div class="error" id="emailError">
+Molimo unesite ispravnu e-mail adresu.
+</div>
+</div>
+
+<div>
+<textarea id="message" placeholder="Vaša poruka"></textarea>
+<div class="error" id="messageError">
+Molimo unesite poruku.
+</div>
+</div>
+
+<button type="submit" class="btn">
+Pošalji poruku
+</button>
+
+<div class="success-message" id="successMessage">
+Vaša poruka je uspješno zaprimljena.
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<footer>
+<p>
+© 2026 ASCEND SOUL j.d.o.o. | Sva prava pridržana.
+</p>
+</footer>
+
+<script>
+
+const form = document.getElementById('contactForm');
+
+form.addEventListener('submit', function(e){
+
+e.preventDefault();
+
+let valid = true;
+
+const name = document.getElementById('name');
+const email = document.getElementById('email');
+const message = document.getElementById('message');
+
+const nameError = document.getElementById('nameError');
+const emailError = document.getElementById('emailError');
+const messageError = document.getElementById('messageError');
+
+const successMessage = document.getElementById('successMessage');
+
+nameError.style.display = 'none';
+emailError.style.display = 'none';
+messageError.style.display = 'none';
+successMessage.style.display = 'none';
+
+if(name.value.trim() === ''){
+nameError.style.display = 'block';
+valid = false;
+}
+
+const emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,}$/i;
+
+if(!emailPattern.test(email.value.trim())){
+emailError.style.display = 'block';
+valid = false;
+}
+
+if(message.value.trim() === ''){
+messageError.style.display = 'block';
+valid = false;
+}
+
+if(valid){
+
+successMessage.style.display = 'block';
+
+form.reset();
+
+}
+
+});
+
+</script>
+
+</body>
+</html>
